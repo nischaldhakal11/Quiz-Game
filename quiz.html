@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Quiz Experience</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+    <div class="floating-quote q1">"Knowledge is power." 💡</div>
+    <div class="floating-quote q2">"Never stop learning." 📚</div>
+    <div class="floating-quote q3">"Progress, not perfection." ✨</div>
+    <div class="floating-quote q4">"Unlock your potential." 🔓</div>
+
+    <div class="main-wrapper">
+        <header class="header-banner">
+            <span class="word-top">ONLINE</span>
+            <span class="word-bottom">QUIZZ!</span>
+        </header>
+
+        <div class="quiz-container">
+            <div class="progress-bar-container"><div id="progress-fill"></div></div>
+            
+            <h1>Online Quiz System</h1>
+            <p class="subtitle" id="status-text">Ready to test your skills?</p>
+
+            <div id="start-screen">
+                <div class="result-icon">📝</div>
+                <p>11 Questions • Web Development Basics</p>
+                <button class="btn-start" onclick="startQuiz()">Start Challenge</button>
+            </div>
+
+            <div id="quiz" class="hidden">
+                <div id="question" class="question"></div>
+                <div class="options-grid" id="options"></div>
+            </div>
+
+            <div id="score-container" class="hidden">
+                <div id="result-emoji" class="result-icon"></div>
+                <h2>Quiz Results</h2>
+                <p id="score-text" class="score-display"></p>
+                <p id="feedback-text" class="feedback-display"></p>
+                <button class="btn-start" onclick="location.reload()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // [Your existing JavaScript remains exactly the same]
+    const quizData = [
+        { question: "What does HTML stand for?", options: ["Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks and Text Management"], correct: 0 },
+        { question: "Which tag is used to create a hyperlink?", options: ["<link>", "<a>", "<img>", "<href>"], correct: 1 },
+        { question: "What is the correct CSS syntax?", options: ["{body:color=black;}", "body {color: black;}", "body:color=black;"], correct: 1 },
+        { question: "How do you add a background color in CSS?", options: ["background-color: yellow;", "color: yellow;", "bg-color: yellow;"], correct: 0 },
+        { question: "Which HTML element is used for JavaScript?", options: ["<scripting>", "<js>", "<script>", "<javascript>"], correct: 2 },
+        { question: "How do you write 'Hello World' in an alert box?", options: ["msg('Hello World');", "alertBox('Hello World');", "alert('Hello World');"], correct: 2 },
+        { question: "Which property is used to change the font of an element?", options: ["font-style", "font-weight", "font-family"], correct: 2 },
+        { question: "How do you create a function in JavaScript?", options: ["function myFunction()", "function:myFunction()", "create myFunction()"], correct: 0 },
+        { question: "How do you call a function named 'myFunction'?", options: ["call myFunction()", "myFunction()", "call function myFunction()"], correct: 1 },
+        { question: "Which HTML tag is used to define an internal style sheet?", options: ["<css>", "<script>", "<style>"], correct: 2 },
+        { question: "Is JavaScript the same as Java?", options: ["Yes", "No", "Sometimes"], correct: 1 }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("quiz").classList.remove("hidden");
+        loadQuiz();
+    }
+
+    function loadQuiz() {
+        const currentData = quizData[currentQuestion];
+        const progress = ((currentQuestion) / quizData.length) * 100;
+        
+        document.getElementById("progress-fill").style.width = `${progress}%`;
+        document.getElementById("status-text").innerText = `Question ${currentQuestion + 1} of ${quizData.length}`;
+        document.getElementById("question").innerText = currentData.question;
+        
+        const optionsEl = document.getElementById("options");
+        optionsEl.innerHTML = "";
+
+        currentData.options.forEach((option, index) => {
+            const btn = document.createElement("div");
+            btn.classList.add("option");
+            btn.innerText = option;
+            btn.onclick = () => checkAnswer(index);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex) {
+        if (selectedIndex === quizData[currentQuestion].correct) score++;
+        currentQuestion++;
+        if (currentQuestion < quizData.length) loadQuiz();
+        else showResults();
+    }
+
+    function showResults() {
+        document.getElementById("progress-fill").style.width = `100%`;
+        document.getElementById("quiz").classList.add("hidden");
+        document.getElementById("status-text").innerText = "Completed";
+        document.getElementById("score-container").classList.remove("hidden");
+        
+        const scorePct = (score / quizData.length) * 100;
+        document.getElementById("score-text").innerText = `${score} / ${quizData.length}`;
+        
+        const emoji = document.getElementById("result-emoji");
+        const feedback = document.getElementById("feedback-text");
+
+        if(scorePct >= 80) {
+            emoji.innerText = "🏆";
+            feedback.innerText = "Absolute Legend! You mastered the basics.";
+        } else if(scorePct >= 50) {
+            emoji.innerText = "🥈";
+            feedback.innerText = "Great job! You have a solid foundation.";
+        } else {
+            emoji.innerText = "📚";
+            feedback.innerText = "Keep learning! Every expert was once a beginner.";
+        }
+    }
+</script>
+</body>
+</html>
